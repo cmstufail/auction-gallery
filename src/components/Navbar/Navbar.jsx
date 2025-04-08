@@ -6,11 +6,11 @@ const Navbar = () => {
         <div>
             <div className="navbar bg-base-100 shadow-sm">
                 <div className="flex-1">
-                    <a className="btn btn-ghost text-xl"><span>Auction</span>Gallery</a>
+                    <a className="btn btn-ghost text-2xl"><h1><span className='text-[#003EA4]'>Auction</span><span className='text-[#FFD337]'>Gallery</span></h1></a>
                 </div>
 
                 <div className='flex-1'>
-                    <ul className="menu menu-vertical lg:menu-horizontal bg-base-200 rounded-box">
+                    <ul className="menu menu-vertical lg:menu-horizontal bg-base-200 rounded-box text-xl">
                         <li><a>Home</a></li>
                         <li><a>Auctions</a></li>
                         <li><a>Categories</a></li>
