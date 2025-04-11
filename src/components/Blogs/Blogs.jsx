@@ -1,8 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { FaHeart, FaRegHeart } from 'react-icons/fa';
-import Blog from '../Blog/Blog';
 
-const Blogs = ({ handleBookMark, disabledBookMarkButtonIds }) => {
+const Blogs = ({ handleBookMark, disabledBookMarkButtonIds, isBlogBookmarked, handleRemoveFromBookmark }) => {
     const [blogs, setBlogs] = useState([]);
 
     useEffect(() => {
@@ -10,6 +9,14 @@ const Blogs = ({ handleBookMark, disabledBookMarkButtonIds }) => {
             .then(res => res.json())
             .then(data => setBlogs(data));
     }, []);
+
+    const handleHeartClick = (blog) => {
+        if (isBlogBookmarked(blog.id)) {
+            handleRemoveFromBookmark(blog.id); // ফেভারিট থেকে বাদ দেওয়ার হ্যান্ডলার কল করা হচ্ছে
+        } else {
+            handleBookMark(blog); // ফেভারিটে যোগ করার হ্যান্ডলার কল করা হচ্ছে
+        }
+    };
 
     return (
         <div>
@@ -19,11 +26,9 @@ const Blogs = ({ handleBookMark, disabledBookMarkButtonIds }) => {
                     <table className="table border-collapse border">
                         <thead>
                             <tr>
-                                <th className='border-b-1'>
-                                    Items
-                                </th>
-                                <th className='px-4 py-2 border-b-1'></th> {/* Empty TH - Removed comment */}
-                                <th className='px-4 py-2 border-b-1'>Description</th> {/* Changed to Description */}
+                                <th className='border-b-1'>Items</th>
+                                <th className='px-4 py-2 border-b-1'></th>
+                                <th className='px-4 py-2 border-b-1'>Description</th>
                                 <th className='px-4 py-2 border-b-1'>Current Bid</th>
                                 <th className='px-4 py-2 border-b-1'>Time Left</th>
                                 <th className='px-4 py-2 border-b-1'>Bid Now</th>
@@ -35,22 +40,17 @@ const Blogs = ({ handleBookMark, disabledBookMarkButtonIds }) => {
                                     <td className='px-4 py-2 border-b-1'>
                                         <img src={blog.image} alt={blog.id} style={{ width: "60px", height: "40px" }} />
                                     </td>
-                                    <td className='px-4 py-2 border-b-1'></td> {/* Empty TD - Removed comment */}
-                                    <td className='border-b-1'>
-                                        {blog.description}
-                                    </td>
+                                    <td className='px-4 py-2 border-b-1'></td>
+                                    <td className='border-b-1'>{blog.description}</td>
                                     <td className='border-b-1'>${blog.currentBidPrice}</td>
-                                    <td className='border-b-1'>
-                                        {blog.timeLeft}
-                                    </td>
+                                    <td className='border-b-1'>{blog.timeLeft}</td>
                                     <td className='border-b-1'>
                                         <button
-                                            onClick={() => handleBookMark(blog)}
-                                            disabled={disabledBookMarkButtonIds.has(blog.id)}
+                                            onClick={() => handleHeartClick(blog)}
                                             className='focus:outline-none'
                                             style={{ cursor: disabledBookMarkButtonIds.has(blog.id) ? 'not-allowed' : 'pointer' }}
                                         >
-                                            {disabledBookMarkButtonIds.has(blog.id) ? (
+                                            {isBlogBookmarked(blog.id) ? (
                                                 <FaHeart className='text-red-500' />
                                             ) : (
                                                 <FaRegHeart />
